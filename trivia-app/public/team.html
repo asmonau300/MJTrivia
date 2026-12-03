@@ -110,6 +110,9 @@ async function poll() {
   } else if (state.phase === 'secret') {
     content.innerHTML = `
       <h3>One guess for the secret word!</h3>
+      <p style="background:#111; padding:12px; border-left:4px solid #E8FF38; margin:15px 0;">
+        <strong>Clue:</strong> An obscure Cenobite from Clive Barker’s Hellraiser (1987). Known for the constant clicking sound of its teeth.
+      </p>
       <input type="text" id="secretGuess" placeholder="Secret word guess">
       <button onclick="submitSecret()">Submit Guess</button>
       ${state.secretSolved ? `<p>Already solved by ${state.secretSolvedBy}!</p>` : ''}
