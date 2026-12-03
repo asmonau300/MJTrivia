@@ -309,6 +309,12 @@ const server = http.createServer((req, res) => {
           } else {
             state.phase = 'playing';
           }
+        } else if (data.action === 'reset') {
+          state.phase = 'setup';
+          state.currentRound = 0;
+          state.secretSolved = false;
+          state.secretSolvedBy = null;
+          // keep teams so they don't have to rejoin
         }
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ success: true }));
