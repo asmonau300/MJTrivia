@@ -29,8 +29,8 @@ canvas { background:white; }
 <!-- Always-visible team join QR -->
 <div style="text-align:center; margin:20px 0;">
   <h2>Teams join here</h2>
-  <div id="always-qr"></div>
-  <p style="font-size:20px;">Or open: <strong id="team-link"></strong></p>
+  <div id="always-qr" style="margin:15px auto;"></div>
+  <p style="font-size:22px;">Or open: <strong id="team-link"></strong></p>
 </div>
 
 <div id="content"></div>
@@ -42,18 +42,21 @@ canvas { background:white; }
 let state = {};
 const hostToken = 'host123';
 
-// Always generate the team join QR on page load
+// Always generate the team join QR on page load (reliable image version)
 window.addEventListener('DOMContentLoaded', () => {
   const joinUrl = window.location.origin + '/team';
   document.getElementById('team-link').textContent = joinUrl;
 
-  QRCode.toCanvas(document.createElement('canvas'), joinUrl, { width: 220 }, (err, canvas) => {
-    if (!err) {
-      const container = document.getElementById('always-qr');
-      container.innerHTML = '';
-      container.appendChild(canvas);
-    }
-  });
+  const qrImg = document.createElement('img');
+  qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(joinUrl);
+  qrImg.alt = 'Team join QR code';
+  qrImg.style.background = 'white';
+  qrImg.style.padding = '10px';
+  qrImg.style.borderRadius = '8px';
+
+  const container = document.getElementById('always-qr');
+  container.innerHTML = '';
+  container.appendChild(qrImg);
 });
 
 async function fetchState() {
