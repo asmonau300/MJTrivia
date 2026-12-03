@@ -149,7 +149,7 @@ async function poll() {
       </p>
       <input type="text" id="secretGuess" placeholder="Secret word guess">
       <button onclick="submitSecret()">Submit Guess</button>
-      ${state.secretSolved ? `<p>Already solved by ${state.secretSolvedBy}!</p>` : ''}
+      ${state.secretSolved ? `<p style="color:#d4ff4d">Secret word has been solved! You can still submit if you haven't yet.</p>` : ''}
     `;
   } else if (state.phase === 'leaderboard' || state.phase === 'done') {
     const sorted = [...state.teams].sort((a,b) => b.score - a.score);
