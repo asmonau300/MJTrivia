@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>80s Trivia Night — Host</title>
+<style>
+body { background:#0A0A0B; color:#F4EFE6; font-family:Arial,sans-serif; margin:0; padding:20px; }
+h1 { color:#FF1F6B; text-align:center; font-size:48px; }
+h2 { color:#E8FF38; }
+.bar { background:#FF1F6B; color:white; text-align:center; padding:8px; font-weight:bold; margin:-20px -20px 20px -20px; }
+.footer { background:#E8FF38; color:#0A0A0B; text-align:center; padding:8px; position:fixed; bottom:0; left:0; right:0; font-weight:bold; }
+.question { font-size:28px; margin:20px 0; padding:15px; border-left:5px solid #FF5A1F; }
+.answer { font-size:24px; color:#FF1F6B; margin:10px 0; }
+.leaderboard { font-size:32px; }
+.team-row { display:flex; justify-content:space-between; padding:10px; border-bottom:1px solid #333; }
+.controls { margin:30px 0; text-align:center; }
+button { background:#FF1F6B; color:white; border:none; padding:15px 30px; font-size:20px; margin:10px; cursor:pointer; border-radius:5px; }
+button:hover { background:#FF5A1F; }
+.qr-container { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+.qr-item { text-align:center; background:#111; padding:15px; border-radius:8px; }
+canvas { background:white; }
+.hidden { display:none; }
+</style>
+</head>
+<body>
+<div class="bar">80s TRIVIA NIGHT · HAPPY 40th!</div>
+<h1 id="title">TOTALLY TUBULAR TRIVIA</h1>
+
+<!-- Always-visible team join QR -->
+<div style="text-align:center; margin:20px 0;">
+  <h2>Teams join here</h2>
+  <div id="always-qr" style="margin:15px auto;"></div>
+  <p style="font-size:22px;">Or open: <strong id="team-link"></strong></p>
+</div>
+
+<div id="content"></div>
+<div class="controls" id="controls"></div>
+<div class="footer">Host View · Use buttons to advance · Teams join via QR or link</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script>
+let state = {};
+const hostToken = 'host123';
+
+// Always generate the team join QR on page load (reliable image version)
+window.addEventListener('DOMContentLoaded', () => {
+  const joinUrl = window.location.origin + '/team';
+  document.getElementById('team-link').textContent = joinUrl;
+
+  const qrImg = document.createElement('img');
+  qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(joinUrl);
+  qrImg.alt = 'Team join QR code';
+  qrImg.style.background = 'white';
+  qrImg.style.padding = '10px';
+  qrImg.style.borderRadius = '8px';
+
+  const container = document.getElementById('always-qr');
+  container.innerHTML = '';
+  container.appendChild(qrImg);
+});
+
+async function fetchState() {
+  const res = await fetch('/api/state');
+  state = await res.json();
+  render();
+}
+
+function render() {
+  const content = document.getElementById('content');
+  const controls = document.getElementById('controls');
+  const title = document.getElementById('title');
+
+  if (state.phase === 'setup') {
+    title.textContent = 'TEAMS JOINING';
+    content.innerHTML = `
+      <h2>Scan a QR code to join a team</h2>
+      <p>Each team leader scans one QR, enters team name, and picks their double-points round.</p>
+      <div class="qr-container" id="qrs"></div>
+      <h2>Joined Teams:</h2>
+      <div id="teams-list">${state.teams.map(t => `<div class="team-row"><span>${t.name}</span><span>Double: ${state.rounds && state.rounds[t.doubleRound] ? state.rounds[t.doubleRound] : '—'}</span></div>`).join('') || '<p>No teams yet</p>'}</div>
+    `;
+    // Generate QRs - for simplicity, one join link
+    const joinUrl = window.location.origin + '/team';
+    QRCode.toCanvas(document.createElement('canvas'), joinUrl, { width: 200 }, (err, canvas) => {
+      if (!err) {
+        const div = document.createElement('div');
+        div.className = 'qr-item';
+        div.innerHTML = '<p>Join Link</p>';
+        div.appendChild(canvas);
+        document.getElementById('qrs').appendChild(div);
+      }
+    });
+    controls.innerHTML = `<button onclick="hostAction('start')">Start Game (when teams ready)</button>`;
+  } else if (state.phase === 'playing') {
+    title.textContent = state.roundName.toUpperCase();
+    content.innerHTML = `<h2>Questions for this round (teams write answers on their phones)</h2>` +
+      (state.questions || []).map((q, i) => `<div class="question">${i+1}. ${q.q}</div>`).join('');
+    controls.innerHTML = `<button onclick="hostAction('start-answering')">Teams are answering... (click when ready for submissions)</button>`;
+  } else if (state.phase === 'answering') {
+    title.textContent = state.roundName + ' — SUBMITTING';
+    content.innerHTML = `<h2>Teams are submitting answers on their phones.</h2><p>Wait until everyone has submitted, then click Reveal.</p>`;
+    controls.innerHTML = `<button onclick="hostAction('reveal')">Reveal Answers & Score</button>`;
+  } else if (state.phase === 'reveal') {
+    title.textContent = state.roundName + ' — ANSWERS';
+    content.innerHTML = `<h2>Read these out loud:</h2>` +
+      (state.answers || []).map((q, i) => `<div class="answer">${i+1}. ${q.a}</div>`).join('');
+    controls.innerHTML = `<button onclick="hostAction('secret')">Open Secret Word Guess</button>`;
+  } else if (state.phase === 'secret') {
+    title.textContent = 'SECRET WORD GUESS';
+    content.innerHTML = `<h2>Teams can now submit one guess for the secret word on their phones.</h2>
+      <p>First correct team gets the bonus points for this round.</p>
+      ${state.secretSolved ? `<h2 style="color:#E8FF38">SOLVED by ${state.secretSolvedBy}!</h2>` : ''}`;
+    controls.innerHTML = `<button onclick="hostAction('leaderboard')">Show Leaderboard</button>`;
+  } else if (state.phase === 'leaderboard') {
+    title.textContent = 'LEADERBOARD';
+    const sorted = [...state.teams].sort((a,b) => b.score - a.score);
+    content.innerHTML = `<div class="leaderboard">` +
+      sorted.map((t, i) => `<div class="team-row"><span>${i+1}. ${t.name}</span><span>Double: ${state.rounds && state.rounds[t.doubleRound] ? state.rounds[t.doubleRound] : '—'}</span><span>${t.score} pts</span></div>`).join('') +
+      `</div>`;
+    controls.innerHTML = state.currentRound < 5 
+      ? `<button onclick="hostAction('next-round')">Next Round</button>`
+      : `<button onclick="hostAction('next-round')">Finish Game</button>`;
+  } else if (state.phase === 'done') {
+    title.textContent = 'GAME OVER';
+    const sorted = [...state.teams].sort((a,b) => b.score - a.score);
+    content.innerHTML = `<h2>Final Scores</h2><div class="leaderboard">` +
+      sorted.map((t, i) => `<div class="team-row"><span>${i+1}. ${t.name}</span><span>Double: ${state.rounds && state.rounds[t.doubleRound] ? state.rounds[t.doubleRound] : '—'}</span><span>${t.score} pts</span></div>`).join('') +
+      `</div><h2>Happy 40th!</h2>`;
+    controls.innerHTML = '';
+  }
+}
+
+async function hostAction(action) {
+  await fetch('/api/host', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token: hostToken, action })
+  });
+  fetchState();
+}
+
+setInterval(fetchState, 2000);
+fetchState();
+</script>
+</body>
+</html>
