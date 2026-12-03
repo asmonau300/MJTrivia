@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>80s Trivia — Team</title>
+<style>
+body { background:#0A0A0B; color:#F4EFE6; font-family:Arial,sans-serif; margin:0; padding:20px; max-width:600px; margin:auto; }
+h1 { color:#FF1F6B; text-align:center; }
+input, select, button { width:100%; padding:12px; margin:10px 0; font-size:18px; box-sizing:border-box; }
+button { background:#FF1F6B; color:white; border:none; cursor:pointer; border-radius:5px; }
+button:hover { background:#FF5A1F; }
+.question { margin:15px 0; }
+label { display:block; margin-top:10px; color:#E8FF38; }
+.hidden { display:none; }
+</style>
+</head>
+<body>
+<h1>80s Trivia Team</h1>
+<div id="join-form">
+  <h2>Join the Game</h2>
+  <input type="text" id="teamName" placeholder="Team Name (something 80s!)">
+  <select id="doubleRound">
+    <option value="0">Double Points: 80s Movies</option>
+    <option value="1">Double Points: 80s Celebrities</option>
+    <option value="2">Double Points: 80s Music</option>
+    <option value="3">Double Points: 80s Australia</option>
+    <option value="4">Double Points: 80s Brisbane</option>
+    <option value="5">Double Points: 80s Horror</option>
+  </select>
+  <button onclick="join()">Join Team</button>
+</div>
+
+<div id="play" class="hidden">
+  <h2 id="team-display"></h2>
+  <div id="phase-content"></div>
+</div>
+
+<script>
+let teamId = localStorage.getItem('triviaTeamId');
+let teamName = localStorage.getItem('triviaTeamName');
+
+if (teamId) {
+  document.getElementById('join-form').classList.add('hidden');
+  document.getElementById('play').classList.remove('hidden');
+  document.getElementById('team-display').textContent = teamName;
+  poll();
+}
+
+async function join() {
+  const name = document.getElementById('teamName').value.trim();
+  const doubleRound = document.getElementById('doubleRound').value;
+  if (!name) return alert('Enter a team name');
+  const res = await fetch('/api/join', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, doubleRound })
+  });
+  const data = await res.json();
+  if (data.success) {
+    teamId = data.id;
+    teamName = name;
+    localStorage.setItem('triviaTeamId', teamId);
+    localStorage.setItem('triviaTeamName', teamName);
+    document.getElementById('join-form').classList.add('hidden');
+    document.getElementById('play').classList.remove('hidden');
+    document.getElementById('team-display').textContent = teamName;
+    poll();
+  }
+}
+
+async function poll() {
+  const res = await fetch('/api/state');
+  const state = await res.json();
+  const content = document.getElementById('phase-content');
+
+  if (state.phase === 'setup') {
+    content.innerHTML = '<p>Waiting for host to start the game...</p>';
+  } else if (state.phase === 'playing' || state.phase === 'answering') {
+    if (state.phase === 'answering') {
+      content.innerHTML = `<h3>Submit your answers for ${state.roundName}</h3>` +
+        (state.questions || []).map((q, i) => `
+          <div class="question">
+            <label>${i+1}. ${q.q}</label>
+            <input type="text" id="ans${i}" placeholder="Your answer">
+          </div>
+        `).join('') +
+        `<button onclick="submitAnswers()">Submit Answers</button>`;
+    } else {
+      content.innerHTML = `<p>Round: ${state.roundName}</p><p>Write your answers down (or wait for submit phase).</p>`;
+    }
+  } else if (state.phase === 'reveal') {
+    content.innerHTML = '<p>Host is reading the answers. Scores are being calculated.</p>';
+  } else if (state.phase === 'secret') {
+    content.innerHTML = `
+      <h3>One guess for the secret word!</h3>
+      <input type="text" id="secretGuess" placeholder="Secret word guess">
+      <button onclick="submitSecret()">Submit Guess</button>
+      ${state.secretSolved ? `<p>Already solved by ${state.secretSolvedBy}!</p>` : ''}
+    `;
+  } else if (state.phase === 'leaderboard' || state.phase === 'done') {
+    const sorted = [...state.teams].sort((a,b) => b.score - a.score);
+    content.innerHTML = `<h3>Current Standings</h3>` +
+      sorted.map((t, i) => `<p>${i+1}. ${t.name}: ${t.score} pts</p>`).join('');
+  }
+
+  setTimeout(poll, 3000);
+}
+
+async function submitAnswers() {
+  const answers = [];
+  for (let i = 0; i < 10; i++) {
+    const el = document.getElementById('ans' + i);
+    answers.push(el ? el.value : '');
+  }
+  await fetch('/api/submit-answers', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ teamId, answers })
+  });
+  alert('Answers submitted!');
+}
+
+async function submitSecret() {
+  const guess = document.getElementById('secretGuess').value;
+  await fetch('/api/submit-secret', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ teamId, guess })
+  });
+  alert('Guess submitted!');
+}
+</script>
+</body>
+</html>
