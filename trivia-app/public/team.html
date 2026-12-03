@@ -108,7 +108,7 @@ async function poll() {
 
   // Only rebuild the page if the phase has actually changed
   // This stops the keyboard from closing while typing
-  if (state.phase === lastPhase && state.phase === 'answering') {
+  if (state.phase === lastPhase && (state.phase === 'answering' || state.phase === 'secret')) {
     setTimeout(poll, 3000);
     return;
   }
