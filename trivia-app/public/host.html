@@ -77,7 +77,7 @@ function render() {
       <p>Each team leader scans one QR, enters team name, and picks their double-points round.</p>
       <div class="qr-container" id="qrs"></div>
       <h2>Joined Teams:</h2>
-      <div id="teams-list">${state.teams.map(t => `<div class="team-row"><span>${t.name}</span><span>Double: ${t.doubleRoundName || '—'}</span></div>`).join('') || '<p>No teams yet</p>'}</div>
+      <div id="teams-list">${state.teams.map(t => `<div class="team-row"><span>${t.name}</span><span>Double: ${t.doubleRoundName || (state.rounds && state.rounds[t.doubleRound]) || '—'}</span></div>`).join('') || '<p>No teams yet</p>'}</div>
     `;
     // Generate QRs - for simplicity, one join link
     const joinUrl = window.location.origin + '/team';
