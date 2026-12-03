@@ -35,6 +35,11 @@ canvas { background:white; }
 
 <div id="content"></div>
 <div class="controls" id="controls"></div>
+<div style="text-align:center; margin:30px 0;">
+  <button onclick="hostAction('start')" style="background:#FF1F6B; font-size:24px; padding:20px 40px;">START GAME</button>
+  <br><br>
+  <button onclick="hostAction('reset')" style="background:#444;">Reset Game to Setup</button>
+</div>
 <div class="footer">Host View · Use buttons to advance · Teams join via QR or link</div>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
@@ -77,7 +82,7 @@ function render() {
       <p>Each team leader scans one QR, enters team name, and picks their double-points round.</p>
       <div class="qr-container" id="qrs"></div>
       <h2>Joined Teams:</h2>
-      <div id="teams-list">${state.teams.map(t => `<div class="team-row"><span>${t.name}</span><span>Double: ${state.rounds && state.rounds[t.doubleRound] ? state.rounds[t.doubleRound] : '—'}</span></div>`).join('') || '<p>No teams yet</p>'}</div>
+      <div id="teams-list">${state.teams.map(t => `<div class="team-row"><span>${t.name}</span><span>Double: ${t.doubleRoundName || (state.rounds && state.rounds[t.doubleRound]) || '—'}</span></div>`).join('') || '<p>No teams yet</p>'}</div>
     `;
     // Generate QRs - for simplicity, one join link
     const joinUrl = window.location.origin + '/team';
@@ -110,12 +115,15 @@ function render() {
     content.innerHTML = `<h2>Teams can now submit one guess for the secret word on their phones.</h2>
       <p>First correct team gets the bonus points for this round.</p>
       ${state.secretSolved ? `<h2 style="color:#E8FF38">SOLVED by ${state.secretSolvedBy}!</h2>` : ''}`;
-    controls.innerHTML = `<button onclick="hostAction('leaderboard')">Show Leaderboard</button>`;
+    controls.innerHTML = `
+      <button onclick="hostAction('leaderboard')">Show Leaderboard</button>
+      <button onclick="hostAction('next-round')">Next Round</button>
+    `;
   } else if (state.phase === 'leaderboard') {
     title.textContent = 'LEADERBOARD';
     const sorted = [...state.teams].sort((a,b) => b.score - a.score);
     content.innerHTML = `<div class="leaderboard">` +
-      sorted.map((t, i) => `<div class="team-row"><span>${i+1}. ${t.name}</span><span>Double: ${state.rounds && state.rounds[t.doubleRound] ? state.rounds[t.doubleRound] : '—'}</span><span>${t.score} pts</span></div>`).join('') +
+      sorted.map((t, i) => `<div class="team-row"><span>${i+1}. ${t.name}</span><span>Double: ${t.doubleRoundName || '—'}</span><span>${t.score} pts</span></div>`).join('') +
       `</div>`;
     controls.innerHTML = state.currentRound < 5 
       ? `<button onclick="hostAction('next-round')">Next Round</button>`
@@ -124,7 +132,7 @@ function render() {
     title.textContent = 'GAME OVER';
     const sorted = [...state.teams].sort((a,b) => b.score - a.score);
     content.innerHTML = `<h2>Final Scores</h2><div class="leaderboard">` +
-      sorted.map((t, i) => `<div class="team-row"><span>${i+1}. ${t.name}</span><span>Double: ${state.rounds && state.rounds[t.doubleRound] ? state.rounds[t.doubleRound] : '—'}</span><span>${t.score} pts</span></div>`).join('') +
+      sorted.map((t, i) => `<div class="team-row"><span>${i+1}. ${t.name}</span><span>Double: ${t.doubleRoundName || '—'}</span><span>${t.score} pts</span></div>`).join('') +
       `</div><h2>Happy 40th!</h2>`;
     controls.innerHTML = '';
   }
