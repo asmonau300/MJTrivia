@@ -108,10 +108,20 @@ async function poll() {
   } else if (state.phase === 'reveal') {
     content.innerHTML = '<p>Host is reading the answers. Scores are being calculated.</p>';
   } else if (state.phase === 'secret') {
+    const clues = [
+      "Something from a 1980s horror film…",
+      "A character that doesn’t speak in words.",
+      "Created by Clive Barker.",
+      "One of the Cenobites.",
+      "Known for a constant clicking sound.",
+      "An obscure Cenobite from Hellraiser (1987). Known for the constant clicking sound of its teeth."
+    ];
+    const clue = clues[state.currentRound] || clues[clues.length - 1];
+
     content.innerHTML = `
       <h3>One guess for the secret word!</h3>
       <p style="background:#111; padding:12px; border-left:4px solid #E8FF38; margin:15px 0;">
-        <strong>Clue:</strong> An obscure Cenobite from Clive Barker’s Hellraiser (1987). Known for the constant clicking sound of its teeth.
+        <strong>Clue:</strong> ${clue}
       </p>
       <input type="text" id="secretGuess" placeholder="Secret word guess">
       <button onclick="submitSecret()">Submit Guess</button>
