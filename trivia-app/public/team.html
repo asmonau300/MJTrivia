@@ -75,10 +75,20 @@ async function leaveTeam() {
   location.reload();
 }
 
+let lastPhase = null;
+
 async function poll() {
   const res = await fetch('/api/state');
   const state = await res.json();
   const content = document.getElementById('phase-content');
+
+  // Only rebuild the page if the phase has actually changed
+  // This stops the keyboard from closing while typing
+  if (state.phase === lastPhase && state.phase === 'answering') {
+    setTimeout(poll, 3000);
+    return;
+  }
+  lastPhase = state.phase;
 
   if (state.phase === 'setup') {
     content.innerHTML = '<p>Waiting for host to start the game...</p>';
