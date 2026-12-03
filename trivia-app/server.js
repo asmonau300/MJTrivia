@@ -260,14 +260,15 @@ const server = http.createServer((req, res) => {
       try {
         const data = JSON.parse(body);
         const team = state.teams[data.teamId];
-        if (team && state.phase === 'secret' && !state.secretSolved) {
+        if (team && state.phase === 'secret') {
           const guess = normalize(data.guess || '');
           team.secretGuesses[state.currentRound] = guess;
           // Extra lenient match for the secret word
           const secretNorm = normalize(state.secretWord);
-          if (isCloseEnough(guess, state.secretWord) || secretNorm.includes(guess) || guess.includes('chatter')) {
+          if (!team.secretScored && (isCloseEnough(guess, state.secretWord) || secretNorm.includes(guess) || guess.includes('chatter'))) {
+            team.secretScored = true;
             state.secretSolved = true;
-            state.secretSolvedBy = team.name;
+            state.secretSolvedBy = state.secretSolvedBy || team.name;
             const bonus = state.secretBonus[state.currentRound] || 2;
             team.score += bonus;
           }
