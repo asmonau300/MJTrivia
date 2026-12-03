@@ -32,6 +32,7 @@ label { display:block; margin-top:10px; color:#E8FF38; }
 
 <div id="play" class="hidden">
   <h2 id="team-display"></h2>
+  <button onclick="leaveTeam()" style="background:#444; color:white; font-size:16px; padding:8px 16px; margin-bottom:15px;">Leave Team / Join as New Team</button>
   <div id="phase-content"></div>
 </div>
 
@@ -66,6 +67,12 @@ async function join() {
     document.getElementById('team-display').textContent = teamName;
     poll();
   }
+}
+
+async function leaveTeam() {
+  localStorage.removeItem('triviaTeamId');
+  localStorage.removeItem('triviaTeamName');
+  location.reload();
 }
 
 async function poll() {
