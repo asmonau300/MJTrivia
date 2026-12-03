@@ -4,14 +4,38 @@
 <meta charset="UTF-8">
 <title>80s Trivia — Team</title>
 <style>
-body { background:#0A0A0B; color:#F4EFE6; font-family:Arial,sans-serif; margin:0; padding:20px; max-width:600px; margin:auto; }
-h1 { color:#FF1F6B; text-align:center; }
-input, select, button { width:100%; padding:12px; margin:10px 0; font-size:18px; box-sizing:border-box; }
-button { background:#FF1F6B; color:white; border:none; cursor:pointer; border-radius:5px; }
-button:hover { background:#FF5A1F; }
-.question { margin:15px 0; }
-label { display:block; margin-top:10px; color:#E8FF38; }
-.hidden { display:none; }
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+* { box-sizing: border-box; }
+body { 
+  background: #0d0d12; 
+  color: #f0f0f5; 
+  font-family: 'Inter', system-ui, sans-serif; 
+  margin: 0 auto; 
+  padding: 20px; 
+  max-width: 600px;
+}
+h1 { color: #ff2d87; text-align: center; font-weight: 700; }
+h2, h3 { color: #d4ff4d; }
+input, select, button { 
+  width: 100%; 
+  padding: 14px; 
+  margin: 10px 0; 
+  font-size: 16px; 
+  border-radius: 10px;
+  border: none;
+  font-family: inherit;
+}
+input, select { background: #1a1a24; color: white; }
+button { 
+  background: #ff2d87; 
+  color: white; 
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: #ff4d9a; }
+.question { margin: 16px 0; }
+label { display: block; margin-top: 12px; color: #d4ff4d; font-weight: 600; }
+.hidden { display: none; }
 </style>
 </head>
 <body>
