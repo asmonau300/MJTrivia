@@ -4,22 +4,88 @@
 <meta charset="UTF-8">
 <title>80s Trivia Night — Host</title>
 <style>
-body { background:#0A0A0B; color:#F4EFE6; font-family:Arial,sans-serif; margin:0; padding:20px; }
-h1 { color:#FF1F6B; text-align:center; font-size:48px; }
-h2 { color:#E8FF38; }
-.bar { background:#FF1F6B; color:white; text-align:center; padding:8px; font-weight:bold; margin:-20px -20px 20px -20px; }
-.footer { background:#E8FF38; color:#0A0A0B; text-align:center; padding:8px; position:fixed; bottom:0; left:0; right:0; font-weight:bold; }
-.question { font-size:28px; margin:20px 0; padding:15px; border-left:5px solid #FF5A1F; }
-.answer { font-size:24px; color:#FF1F6B; margin:10px 0; }
-.leaderboard { font-size:32px; }
-.team-row { display:flex; justify-content:space-between; padding:10px; border-bottom:1px solid #333; }
-.controls { margin:30px 0; text-align:center; }
-button { background:#FF1F6B; color:white; border:none; padding:15px 30px; font-size:20px; margin:10px; cursor:pointer; border-radius:5px; }
-button:hover { background:#FF5A1F; }
-.qr-container { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
-.qr-item { text-align:center; background:#111; padding:15px; border-radius:8px; }
-canvas { background:white; }
-.hidden { display:none; }
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+* { box-sizing: border-box; }
+body { 
+  background: #0d0d12; 
+  color: #f0f0f5; 
+  font-family: 'Inter', system-ui, sans-serif; 
+  margin: 0; 
+  padding: 24px; 
+  min-height: 100vh;
+}
+h1 { 
+  color: #ff2d87; 
+  text-align: center; 
+  font-size: 42px; 
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin: 10px 0 20px;
+}
+h2 { color: #d4ff4d; font-weight: 600; }
+.bar { 
+  background: linear-gradient(90deg, #ff2d87, #ff6b4a); 
+  color: white; 
+  text-align: center; 
+  padding: 10px; 
+  font-weight: 600; 
+  margin: -24px -24px 24px -24px; 
+  font-size: 15px;
+}
+.footer { 
+  background: #d4ff4d; 
+  color: #0d0d12; 
+  text-align: center; 
+  padding: 10px; 
+  position: fixed; 
+  bottom: 0; left: 0; right: 0; 
+  font-weight: 600;
+  font-size: 14px;
+}
+.question { 
+  font-size: 22px; 
+  margin: 16px 0; 
+  padding: 16px 18px; 
+  background: #1a1a24;
+  border-radius: 12px;
+  border-left: 4px solid #ff6b4a;
+}
+.answer { 
+  font-size: 20px; 
+  color: #ff2d87; 
+  margin: 12px 0; 
+  padding: 12px 16px;
+  background: #1a1a24;
+  border-radius: 10px;
+}
+.leaderboard { font-size: 26px; }
+.team-row { 
+  display: flex; 
+  justify-content: space-between; 
+  padding: 14px 16px; 
+  background: #16161f;
+  border-radius: 10px;
+  margin: 8px 0;
+}
+.controls { margin: 24px 0; text-align: center; }
+button { 
+  background: #ff2d87; 
+  color: white; 
+  border: none; 
+  padding: 14px 28px; 
+  font-size: 16px; 
+  font-weight: 600;
+  margin: 8px; 
+  cursor: pointer; 
+  border-radius: 10px;
+  transition: transform 0.1s, background 0.15s;
+}
+button:hover { background: #ff4d9a; transform: translateY(-1px); }
+button:active { transform: translateY(0); }
+.qr-container { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+.qr-item { text-align: center; background: #16161f; padding: 16px; border-radius: 12px; }
+canvas, img { background: white; border-radius: 8px; }
+.hidden { display: none; }
 </style>
 </head>
 <body>
@@ -115,11 +181,15 @@ function render() {
     content.innerHTML = `<h2>Teams can now submit one guess for the secret word on their phones.</h2>
       <p>First correct team gets the bonus points for this round.</p>
       ${state.secretSolved ? `<h2 style="color:#E8FF38">SOLVED by ${state.secretSolvedBy}!</h2>` : ''}`;
-    controls.innerHTML = `<button onclick="hostAction('leaderboard')">Show Leaderboard</button>`;
+    controls.innerHTML = `
+      <button onclick="hostAction('leaderboard')">Show Leaderboard</button>
+      <button onclick="hostAction('next-round')">Next Round</button>
+    `;
   } else if (state.phase === 'leaderboard') {
     title.textContent = 'LEADERBOARD';
     const sorted = [...state.teams].sort((a,b) => b.score - a.score);
     content.innerHTML = `<div class="leaderboard">` +
+      (state.secretSolved ? `<h2 style="color:#d4ff4d">Secret word solved by ${state.secretSolvedBy}!</h2>` : '') +
       sorted.map((t, i) => `<div class="team-row"><span>${i+1}. ${t.name}</span><span>Double: ${t.doubleRoundName || '—'}</span><span>${t.score} pts</span></div>`).join('') +
       `</div>`;
     controls.innerHTML = state.currentRound < 5 
