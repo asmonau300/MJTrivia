@@ -25,14 +25,36 @@ canvas { background:white; }
 <body>
 <div class="bar">80s TRIVIA NIGHT · HAPPY 40th!</div>
 <h1 id="title">TOTALLY TUBULAR TRIVIA</h1>
+
+<!-- Always-visible team join QR -->
+<div style="text-align:center; margin:20px 0;">
+  <h2>Teams join here</h2>
+  <div id="always-qr"></div>
+  <p style="font-size:20px;">Or open: <strong id="team-link"></strong></p>
+</div>
+
 <div id="content"></div>
 <div class="controls" id="controls"></div>
-<div class="footer">Host View · Use buttons to advance · Teams join via QR codes</div>
+<div class="footer">Host View · Use buttons to advance · Teams join via QR or link</div>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <script>
 let state = {};
 const hostToken = 'host123';
+
+// Always generate the team join QR on page load
+window.addEventListener('DOMContentLoaded', () => {
+  const joinUrl = window.location.origin + '/team';
+  document.getElementById('team-link').textContent = joinUrl;
+
+  QRCode.toCanvas(document.createElement('canvas'), joinUrl, { width: 220 }, (err, canvas) => {
+    if (!err) {
+      const container = document.getElementById('always-qr');
+      container.innerHTML = '';
+      container.appendChild(canvas);
+    }
+  });
+});
 
 async function fetchState() {
   const res = await fetch('/api/state');
@@ -52,7 +74,7 @@ function render() {
       <p>Each team leader scans one QR, enters team name, and picks their double-points round.</p>
       <div class="qr-container" id="qrs"></div>
       <h2>Joined Teams:</h2>
-      <div id="teams-list">${state.teams.map(t => `<div class="team-row"><span>${t.name}</span><span>Double: ${state.rounds ? state.rounds[t.doubleRound]?.name || '' : ''}</span></div>`).join('') || '<p>No teams yet</p>'}</div>
+      <div id="teams-list">${state.teams.map(t => `<div class="team-row"><span>${t.name}</span><span>Double: ${state.rounds && state.rounds[t.doubleRound] ? state.rounds[t.doubleRound] : '—'}</span></div>`).join('') || '<p>No teams yet</p>'}</div>
     `;
     // Generate QRs - for simplicity, one join link
     const joinUrl = window.location.origin + '/team';
@@ -90,7 +112,7 @@ function render() {
     title.textContent = 'LEADERBOARD';
     const sorted = [...state.teams].sort((a,b) => b.score - a.score);
     content.innerHTML = `<div class="leaderboard">` +
-      sorted.map((t, i) => `<div class="team-row"><span>${i+1}. ${t.name}</span><span>${t.score} pts</span></div>`).join('') +
+      sorted.map((t, i) => `<div class="team-row"><span>${i+1}. ${t.name}</span><span>Double: ${state.rounds && state.rounds[t.doubleRound] ? state.rounds[t.doubleRound] : '—'}</span><span>${t.score} pts</span></div>`).join('') +
       `</div>`;
     controls.innerHTML = state.currentRound < 5 
       ? `<button onclick="hostAction('next-round')">Next Round</button>`
@@ -99,7 +121,7 @@ function render() {
     title.textContent = 'GAME OVER';
     const sorted = [...state.teams].sort((a,b) => b.score - a.score);
     content.innerHTML = `<h2>Final Scores</h2><div class="leaderboard">` +
-      sorted.map((t, i) => `<div class="team-row"><span>${i+1}. ${t.name}</span><span>${t.score} pts</span></div>`).join('') +
+      sorted.map((t, i) => `<div class="team-row"><span>${i+1}. ${t.name}</span><span>Double: ${state.rounds && state.rounds[t.doubleRound] ? state.rounds[t.doubleRound] : '—'}</span><span>${t.score} pts</span></div>`).join('') +
       `</div><h2>Happy 40th!</h2>`;
     controls.innerHTML = '';
   }
