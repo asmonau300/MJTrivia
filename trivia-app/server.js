@@ -113,12 +113,14 @@ function getPublicState() {
     id: t.id,
     name: t.name,
     score: t.score,
-    doubleRound: t.doubleRound
+    doubleRound: t.doubleRound,
+    doubleRoundName: t.doubleRoundName || '—'
   }));
   return {
     phase: state.phase,
     currentRound: state.currentRound,
     roundName: state.rounds[state.currentRound]?.name || '',
+    rounds: state.rounds.map(r => r.name),  // so host can show double-round names
     teams: teamsPublic,
     secretSolved: state.secretSolved,
     secretSolvedBy: state.secretSolvedBy,
@@ -216,6 +218,7 @@ const server = http.createServer((req, res) => {
           id,
           name: data.name || 'Team',
           doubleRound: parseInt(data.doubleRound) || 0,
+          doubleRoundName: state.rounds[parseInt(data.doubleRound) || 0]?.name || '—',
           score: 0,
           answers: {},
           secretGuesses: {}
