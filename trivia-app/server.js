@@ -19,92 +19,92 @@ let state = {
     { id: 5, name: '80s Horror', double: false }
   ],
   teams: {}, // id -> { name, doubleRound, score, answers: {}, secretGuesses: {}, joined: true }
-  secretWord: 'CHATTERER',
+  secretWord: 'BUBBLE OBILL',
   secretSolved: false,
   secretSolvedBy: null,
   secretBonus: [12, 10, 8, 6, 4, 2],
   hostToken: 'host123' // simple protection for host actions
 };
 
-// Questions: 10 per round. Secret clue questions marked.
+// Questions: 10 per round
 const questions = [
-  // Round 0: Movies
+  // Round 0: Movies (mix of known + more obscure/harder)
   [
-    { q: "What 1984 film features a time-traveling DeLorean and the line “Great Scott!”?", a: "Back to the Future" },
-    { q: "Who played the title role in The Karate Kid (1984)?", a: "Ralph Macchio" },
-    { q: "In which 1982 Spielberg film does a boy befriend a stranded alien?", a: "E.T. the Extra-Terrestrial" },
-    { q: "What 1984 comedy asks “Who you gonna call?”", a: "Ghostbusters" },
-    { q: "Which 1985 film follows five high-school students in Saturday detention?", a: "The Breakfast Club" },
-    { q: "What 1986 film features Ferris taking a day off?", a: "Ferris Bueller’s Day Off" },
-    { q: "Who directed the 1980 horror classic The Shining?", a: "Stanley Kubrick" },
-    { q: "What 1988 action film stars Bruce Willis as John McClane?", a: "Die Hard" },
-    { q: "Which 1987 Clive Barker film introduced the Cenobites?", a: "Hellraiser", secret: "C" },
-    { q: "What 1982 film features a computer that becomes self-aware?", a: "Tron" }
+    { q: "What 1984 film features a time-traveling DeLorean?", a: "Back to the Future" },
+    { q: "In which 1985 John Hughes film do five students serve Saturday detention?", a: "The Breakfast Club" },
+    { q: "What is the name of the fortune-telling machine in the 1988 film Big?", a: "Zoltar" },
+    { q: "Which 1984 film features a computer program that becomes sentient and is set in a virtual world?", a: "Tron" },
+    { q: "What 1986 film follows a high-school student who fakes illness to skip school and ends up in a parade?", a: "Ferris Bueller’s Day Off" },
+    { q: "In the 1985 film The Goonies, what is the name of the pirate whose treasure they search for?", a: "One-Eyed Willy" },
+    { q: "What 1987 comedy features two identical twins separated at birth, played by Arnold Schwarzenegger and Danny DeVito?", a: "Twins" },
+    { q: "Which 1982 film directed by Ridley Scott was a box-office disappointment but later became a cult classic about replicants?", a: "Blade Runner" },
+    { q: "What is the call sign of Tom Cruise’s character in Top Gun (1986)?", a: "Maverick" },
+    { q: "In which 1980 film does a family stay at the Overlook Hotel?", a: "The Shining" }
   ],
   // Round 1: Celebrities
   [
-    { q: "Which 80s actor starred in a leaked sex tape filmed in 1988 at the Democratic National Convention?", a: "Rob Lowe" },
-    { q: "Who was known as the Material Girl and released Like a Virgin in 1984?", a: "Madonna" },
-    { q: "Which actor played both Rocky and Rambo in the 1980s?", a: "Sylvester Stallone" },
-    { q: "Who starred as Indiana Jones in Raiders of the Lost Ark (1981)?", a: "Harrison Ford" },
-    { q: "Which singer/actress starred in Grease and later Physical?", a: "Olivia Newton-John" },
-    { q: "Who was the lead singer of Wham!?", a: "George Michael", secret: "H" },
-    { q: "Who played Ripley in Aliens (1986)?", a: "Sigourney Weaver" },
     { q: "Which Austrian bodybuilder starred in The Terminator (1984)?", a: "Arnold Schwarzenegger" },
-    { q: "Which celebrity’s 1988 sex tape involved a 16-year-old?", a: "Rob Lowe" },
-    { q: "Who starred in St. Elmo’s Fire and About Last Night?", a: "Rob Lowe" }
+    { q: "Who was known as the Material Girl?", a: "Madonna" },
+    { q: "Which actor played both Rocky and Rambo in the 1980s?", a: "Sylvester Stallone" },
+    { q: "Who starred as Indiana Jones?", a: "Harrison Ford" },
+    { q: "Which singer released Like a Virgin in 1984?", a: "Madonna" },
+    { q: "Who played Ripley in Aliens (1986)?", a: "Sigourney Weaver" },
+    { q: "Which 80s actor was involved in a sex tape filmed at the 1988 Democratic National Convention?", a: "Rob Lowe" },
+    { q: "Who was the lead singer of Wham!?", a: "George Michael" },
+    { q: "Which Australian singer had a massive hit with Physical in 1981?", a: "Olivia Newton-John" },
+    { q: "Who played the title role in The Karate Kid (1984)?", a: "Ralph Macchio" }
   ],
   // Round 2: Music
   [
     { q: "What 1983 Michael Jackson song featured the famous moonwalk on Motown 25?", a: "Billie Jean" },
-    { q: "Which band had a huge hit with “Don’t Stop Believin’” in 1981?", a: "Journey" },
-    { q: "What was the title of Madonna’s 1984 debut album?", a: "Madonna" },
-    { q: "Which song by a-ha features an iconic animated music video?", a: "Take On Me", secret: "A" },
-    { q: "Who sang “Like a Prayer” which caused controversy with the Vatican?", a: "Madonna" },
-    { q: "What 1984 song by Prince was the title track of a hit film?", a: "Purple Rain" },
-    { q: "Which Australian band had a massive hit with “Down Under” in 1981?", a: "Men at Work" },
+    { q: "Which band had a huge hit with Don’t Stop Believin’ in 1981?", a: "Journey" },
+    { q: "Which song by a-ha features an iconic animated music video?", a: "Take On Me" },
     { q: "What was the name of Michael Jackson’s 1982 best-selling album?", a: "Thriller" },
+    { q: "Which Australian band had a massive hit with Down Under in 1981?", a: "Men at Work" },
     { q: "Which band’s 1987 album The Joshua Tree made them global superstars?", a: "U2" },
-    { q: "What 1980s dance craze was popularized by Michael Jackson?", a: "The Moonwalk" }
+    { q: "What 1984 song by Prince was the title track of a hit film?", a: "Purple Rain" },
+    { q: "Who sang Like a Prayer, which caused controversy with the Vatican?", a: "Madonna" },
+    { q: "Which band released the album Born in the U.S.A. in 1984?", a: "Bruce Springsteen" },
+    { q: "What 1980s dance move was popularized by Michael Jackson?", a: "The Moonwalk" }
   ],
   // Round 3: Australia
   [
     { q: "In what year did Australia II win the America’s Cup?", a: "1983" },
     { q: "Who was the Australian Prime Minister who called bosses who sacked workers for celebrating the Cup a “mug”?", a: "Bob Hawke" },
-    { q: "What 1986 film starring Paul Hogan became a global hit?", a: "Crocodile Dundee", secret: "T" },
+    { q: "What 1986 film starring Paul Hogan became a global hit?", a: "Crocodile Dundee" },
     { q: "What major national celebration took place throughout 1988?", a: "Australian Bicentenary" },
     { q: "Which Australian actor starred in the Mad Max films of the 1980s?", a: "Mel Gibson" },
     { q: "What was the name of the yacht that won the 1983 America’s Cup?", a: "Australia II" },
+    { q: "Which Australian band had international success with Need You Tonight?", a: "INXS" },
     { q: "Who designed the winged keel of Australia II?", a: "Ben Lexcen" },
-    { q: "Which Australian band had international success with “Need You Tonight”?", a: "INXS" },
-    { q: "What 1988 event in Brisbane was part of the Bicentenary?", a: "World Expo 88" },
-    { q: "Which Queensland Premier faced the Fitzgerald Inquiry in the late 80s?", a: "Joh Bjelke-Petersen" }
+    { q: "Which Queensland Premier faced the Fitzgerald Inquiry in the late 80s?", a: "Joh Bjelke-Petersen" },
+    { q: "What classic Australian ice cream features a cowboy with a bubblegum nose?", a: "Bubble O'Bill" }
   ],
-  // Round 4: Brisbane
+  // Round 4: Brisbane (more diverse)
   [
     { q: "In what year did Brisbane host the Commonwealth Games?", a: "1982" },
-    { q: "What major six-month event was held on the South Bank in 1988?", a: "World Expo 88" },
-    { q: "Who officially opened Expo 88?", a: "Queen Elizabeth II" },
-    { q: "What was the theme of Expo 88?", a: "Leisure in the Age of Technology" },
-    { q: "What popular transport system ran around the Expo site?", a: "Monorail", secret: "T" },
-    { q: "Which structure from Expo remains as a symbol of peace?", a: "Nepalese Peace Pagoda" },
-    { q: "How many visitors did Expo 88 attract (approx)?", a: "18 million" },
-    { q: "What parkland was developed on the former Expo site?", a: "South Bank Parklands" },
-    { q: "What was the tall sculptural needle built for Expo 88?", a: "Skyneedle" },
-    { q: "Which inquiry investigated corruption in Queensland in the late 1980s?", a: "Fitzgerald Inquiry" }
+    { q: "What major concert venue in Brisbane hosted acts like The Beatles and later the Ramones in 1980?", a: "Festival Hall" },
+    { q: "Which notorious Brisbane prison saw major riots in the 1980s before closing?", a: "Boggo Road Gaol" },
+    { q: "What large nightclub in Milton claimed to be the largest in the Southern Hemisphere in the mid-80s?", a: "Stratus" },
+    { q: "Which inquiry investigated corruption in Queensland in the late 1980s?", a: "Fitzgerald Inquiry" },
+    { q: "What major event was held on the South Bank in 1988?", a: "World Expo 88" },
+    { q: "Which Brisbane punk band supported the Ramones at Festival Hall in 1980?", a: "The Lemmings" },
+    { q: "What parkland was later developed on the former Expo 88 site?", a: "South Bank Parklands" },
+    { q: "Which nightclub in Fortitude Valley opened in 1988 with a Mad Max-inspired vibe?", a: "Transformers" },
+    { q: "What radio station has been independent and live in Brisbane since 1975?", a: "4ZZZ" }
   ],
-  // Round 5: Horror
+  // Round 5: Horror (only 1 Hellraiser, plus Evil Dead and others)
   [
-    { q: "Which 1987 Clive Barker film features Pinhead and the Cenobites?", a: "Hellraiser" },
-    { q: "What is the name of the puzzle box that summons the Cenobites?", a: "Lament Configuration", secret: "ER" },
-    { q: "Who played the Cenobite known for constantly chattering his teeth?", a: "Nicholas Vince (Chatterer)" },
+    { q: "Which 1981 film features a group of friends in a remote cabin attacked by demonic forces?", a: "The Evil Dead" },
+    { q: "What is the name of the chainsaw-wielding hero in the Evil Dead series?", a: "Ash Williams" },
     { q: "Which 1984 film features a dream-invading killer with a bladed glove?", a: "A Nightmare on Elm Street" },
     { q: "What is the name of the killer in the Friday the 13th series?", a: "Jason Voorhees" },
     { q: "Which 1980 film directed by Stanley Kubrick is set in the Overlook Hotel?", a: "The Shining" },
-    { q: "What 1982 film features a shape-shifting alien that assimilates humans?", a: "The Thing" },
+    { q: "What 1982 film features a shape-shifting alien that assimilates humans in Antarctica?", a: "The Thing" },
     { q: "Which horror icon wears a white mask in the Halloween series?", a: "Michael Myers" },
     { q: "What 1988 film features a killer doll possessed by a serial killer?", a: "Child’s Play" },
-    { q: "In Hellraiser, what is the distinctive feature of the Cenobite called Chatterer?", a: "His teeth constantly chatter" }
+    { q: "Which 1987 Clive Barker film features Pinhead and the Cenobites?", a: "Hellraiser" },
+    { q: "In The Evil Dead, what book summons the demons?", a: "Necronomicon" }
   ]
 ];
 
@@ -265,7 +265,7 @@ const server = http.createServer((req, res) => {
           team.secretGuesses[state.currentRound] = guess;
           // Extra lenient match for the secret word
           const secretNorm = normalize(state.secretWord);
-          if (!team.secretScored && (isCloseEnough(guess, state.secretWord) || secretNorm.includes(guess) || guess.includes('chatter'))) {
+          if (!team.secretScored && (isCloseEnough(guess, state.secretWord) || guess.includes('bubble') || guess.includes('obill') || guess.includes('bill'))) {
             team.secretScored = true;
             state.secretSolved = true;
             state.secretSolvedBy = state.secretSolvedBy || team.name;
