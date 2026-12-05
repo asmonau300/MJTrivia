@@ -28,22 +28,22 @@ let state = {
 
 // Questions: 10 per round
 const questions = [
-  // Round 0: Movies (mix of known + more obscure/harder)
+  // Round 0: Movies
   [
     { q: "What 1984 film features a time-traveling DeLorean?", a: "Back to the Future" },
-    { q: "In which 1985 John Hughes film do five students serve Saturday detention?", a: "The Breakfast Club" },
+    { q: "What candy does Elliott use to lure E.T.?", a: "Reese’s Pieces" },
+    { q: "In Ferris Bueller’s Day Off, what kind of car does Cameron’s dad own?", a: "Ferrari" },
     { q: "What is the name of the fortune-telling machine in the 1988 film Big?", a: "Zoltar" },
-    { q: "Which 1984 film features a computer program that becomes sentient and is set in a virtual world?", a: "Tron" },
-    { q: "What 1986 film follows a high-school student who fakes illness to skip school and ends up in a parade?", a: "Ferris Bueller’s Day Off" },
-    { q: "In the 1985 film The Goonies, what is the name of the pirate whose treasure they search for?", a: "One-Eyed Willy" },
-    { q: "What 1987 comedy features two identical twins separated at birth, played by Arnold Schwarzenegger and Danny DeVito?", a: "Twins" },
-    { q: "Which 1982 film directed by Ridley Scott was a box-office disappointment but later became a cult classic about replicants?", a: "Blade Runner" },
-    { q: "What is the call sign of Tom Cruise’s character in Top Gun (1986)?", a: "Maverick" },
-    { q: "In which 1980 film does a family stay at the Overlook Hotel?", a: "The Shining" }
+    { q: "Which 1985 film follows five high-school students in Saturday detention?", a: "The Breakfast Club" },
+    { q: "In The Goonies, what is the name of the pirate whose treasure they search for?", a: "One-Eyed Willy" },
+    { q: "What 1982 film directed by Ridley Scott was a box-office disappointment but later became a cult classic about replicants?", a: "Blade Runner" },
+    { q: "What is the call sign of Tom Cruise’s character in Top Gun?", a: "Maverick" },
+    { q: "Which 1987 comedy stars Arnold Schwarzenegger and Danny DeVito as twins separated at birth?", a: "Twins" },
+    { q: "What is the full name of the character Sigourney Weaver plays in Ghostbusters?", a: "Dana Barrett" }
   ],
   // Round 1: Celebrities
   [
-    { q: "Which Austrian bodybuilder starred in The Terminator (1984)?", a: "Arnold Schwarzenegger" },
+    { q: "Which Austrian bodybuilder starred in The Terminator?", a: "Arnold Schwarzenegger" },
     { q: "Who was known as the Material Girl?", a: "Madonna" },
     { q: "Which actor played both Rocky and Rambo in the 1980s?", a: "Sylvester Stallone" },
     { q: "Who starred as Indiana Jones?", a: "Harrison Ford" },
@@ -52,20 +52,20 @@ const questions = [
     { q: "Which 80s actor was involved in a sex tape filmed at the 1988 Democratic National Convention?", a: "Rob Lowe" },
     { q: "Who was the lead singer of Wham!?", a: "George Michael" },
     { q: "Which Australian singer had a massive hit with Physical in 1981?", a: "Olivia Newton-John" },
-    { q: "Who played the title role in The Karate Kid (1984)?", a: "Ralph Macchio" }
+    { q: "Who played the title role in The Karate Kid?", a: "Ralph Macchio" }
   ],
-  // Round 2: Music
+  // Round 2: Music (harder / more interesting)
   [
-    { q: "What 1983 Michael Jackson song featured the famous moonwalk on Motown 25?", a: "Billie Jean" },
-    { q: "Which band had a huge hit with Don’t Stop Believin’ in 1981?", a: "Journey" },
-    { q: "Which song by a-ha features an iconic animated music video?", a: "Take On Me" },
-    { q: "What was the name of Michael Jackson’s 1982 best-selling album?", a: "Thriller" },
-    { q: "Which Australian band had a massive hit with Down Under in 1981?", a: "Men at Work" },
-    { q: "Which band’s 1987 album The Joshua Tree made them global superstars?", a: "U2" },
-    { q: "What 1984 song by Prince was the title track of a hit film?", a: "Purple Rain" },
-    { q: "Who sang Like a Prayer, which caused controversy with the Vatican?", a: "Madonna" },
-    { q: "Which band released the album Born in the U.S.A. in 1984?", a: "Bruce Springsteen" },
-    { q: "What 1980s dance move was popularized by Michael Jackson?", a: "The Moonwalk" }
+    { q: "What was the name of the 1983 Motown special where Michael Jackson debuted the moonwalk?", a: "Motown 25" },
+    { q: "Which band’s 1981 debut album was called Too Fast for Love?", a: "Mötley Crüe" },
+    { q: "What 1984 Prince album was also the soundtrack to a film of the same name?", a: "Purple Rain" },
+    { q: "Which Australian band’s 1987 hit Need You Tonight featured the famous “I’m lonely” sample?", a: "INXS" },
+    { q: "What was the name of the synth-pop duo behind the 1985 hit Take On Me?", a: "a-ha" },
+    { q: "Which 1986 song by Run-D.M.C. featured a collaboration with Aerosmith?", a: "Walk This Way" },
+    { q: "What was the title of Madonna’s controversial 1989 single that featured religious imagery?", a: "Like a Prayer" },
+    { q: "Which band released the album The Joshua Tree in 1987?", a: "U2" },
+    { q: "What 1980s British band was fronted by Robert Smith and known for their gothic look?", a: "The Cure" },
+    { q: "Which 1983 song by Eurythmics featured the line “Sweet dreams are made of this”?", a: "Sweet Dreams (Are Made of This)" }
   ],
   // Round 3: Australia
   [
@@ -80,22 +80,22 @@ const questions = [
     { q: "Which Queensland Premier faced the Fitzgerald Inquiry in the late 80s?", a: "Joh Bjelke-Petersen" },
     { q: "What classic Australian ice cream features a cowboy with a bubblegum nose?", a: "Bubble O'Bill" }
   ],
-  // Round 4: Brisbane (more diverse)
+  // Round 4: Brisbane (more diverse and interesting)
   [
     { q: "In what year did Brisbane host the Commonwealth Games?", a: "1982" },
-    { q: "What major concert venue in Brisbane hosted acts like The Beatles and later the Ramones in 1980?", a: "Festival Hall" },
+    { q: "What major concert venue in Brisbane hosted the Ramones in 1980?", a: "Festival Hall" },
     { q: "Which notorious Brisbane prison saw major riots in the 1980s before closing?", a: "Boggo Road Gaol" },
     { q: "What large nightclub in Milton claimed to be the largest in the Southern Hemisphere in the mid-80s?", a: "Stratus" },
     { q: "Which inquiry investigated corruption in Queensland in the late 1980s?", a: "Fitzgerald Inquiry" },
-    { q: "What major event was held on the South Bank in 1988?", a: "World Expo 88" },
-    { q: "Which Brisbane punk band supported the Ramones at Festival Hall in 1980?", a: "The Lemmings" },
-    { q: "What parkland was later developed on the former Expo 88 site?", a: "South Bank Parklands" },
-    { q: "Which nightclub in Fortitude Valley opened in 1988 with a Mad Max-inspired vibe?", a: "Transformers" },
-    { q: "What radio station has been independent and live in Brisbane since 1975?", a: "4ZZZ" }
+    { q: "What independent radio station has been broadcasting in Brisbane since 1975?", a: "4ZZZ" },
+    { q: "Which Brisbane band is often credited as one of the founders of Australian punk?", a: "The Saints" },
+    { q: "What nightclub in Fortitude Valley opened in 1988 and was known for having a street running through the middle of it?", a: "Transformers" },
+    { q: "Which popular pub in Toowong was a big uni student hangout in the 80s?", a: "The Regatta" },
+    { q: "What was the name of the 1988 magazine guide to Brisbane bands from 1976–1988?", a: "Out of the Unknown" }
   ],
-  // Round 5: Horror (only 1 Hellraiser, plus Evil Dead and others)
+  // Round 5: Horror
   [
-    { q: "Which 1981 film features a group of friends in a remote cabin attacked by demonic forces?", a: "The Evil Dead" },
+    { q: "Which 1981 film features friends in a remote cabin attacked by demonic forces?", a: "The Evil Dead" },
     { q: "What is the name of the chainsaw-wielding hero in the Evil Dead series?", a: "Ash Williams" },
     { q: "Which 1984 film features a dream-invading killer with a bladed glove?", a: "A Nightmare on Elm Street" },
     { q: "What is the name of the killer in the Friday the 13th series?", a: "Jason Voorhees" },
