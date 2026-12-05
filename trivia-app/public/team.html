@@ -133,12 +133,12 @@ async function poll() {
     content.innerHTML = '<p>Host is reading the answers. Scores are being calculated.</p>';
   } else if (state.phase === 'secret') {
     const clues = [
-      "Something cold and sweet from an Australian freezer in the 80s…",
-      "It had a gumball for a nose.",
-      "It looked like a cowboy.",
-      "A classic Streets ice cream on a stick.",
-      "Kids loved the bubblegum nose.",
-      "The cowboy ice cream with the yellow gumball nose — Bubble O'Bill."
+      "Something kids lined up for on a hot day.",
+      "A treat from an Australian summer in the 80s…",
+      "It came on a stick.",
+      "It was shaped like a character.",
+      "It had something extra you could chew.",
+      "The cowboy with the bubblegum nose."
     ];
     const clue = clues[state.currentRound] || clues[clues.length - 1];
 
