@@ -43,16 +43,16 @@ const questions = [
   ],
   // Round 1: Celebrities
   [
-    { q: "Which Austrian bodybuilder starred in The Terminator?", a: "Arnold Schwarzenegger" },
-    { q: "Who was known as the Material Girl?", a: "Madonna" },
-    { q: "Which actor played both Rocky and Rambo in the 1980s?", a: "Sylvester Stallone" },
-    { q: "Who starred as Indiana Jones?", a: "Harrison Ford" },
-    { q: "Which singer released Like a Virgin in 1984?", a: "Madonna" },
-    { q: "Who played Ripley in Aliens (1986)?", a: "Sigourney Weaver" },
-    { q: "Which 80s actor was involved in a sex tape filmed at the 1988 Democratic National Convention?", a: "Rob Lowe" },
-    { q: "Who was the lead singer of Wham!?", a: "George Michael" },
-    { q: "Which Australian singer had a massive hit with Physical in 1981?", a: "Olivia Newton-John" },
-    { q: "Who played the title role in The Karate Kid?", a: "Ralph Macchio" }
+    { q: "Which athlete in the 1980s brought in massive paydays, including getting paid $30 million for a single fight?", a: "Mike Tyson" },
+    { q: "Which singer bit the head off a bat on stage in 1982?", a: "Ozzy Osbourne" },
+    { q: "Who was the first Black woman to win Miss America, only to have the title stripped after nude photos were published in Penthouse?", a: "Vanessa Williams" },
+    { q: "Which actor and co-star were involved in a fatal car crash in Ireland in 1987?", a: "Matthew Broderick" },
+    { q: "Which Hollywood power couple ended their long relationship after he fathered a child with another woman in the late 80s?", a: "Jack Nicholson and Anjelica Huston" },
+    { q: "Which duo had their Grammy taken away after it was revealed they didn’t actually sing on their own album?", a: "Milli Vanilli" },
+    { q: "Which teen star of Stand by Me sued his parents in the 80s for mismanaging his earnings?", a: "Corey Feldman" },
+    { q: "Which Australian singer’s hit “Physical” topped the charts for 10 weeks in 1981?", a: "Olivia Newton-John" },
+    { q: "Which actor starred in both Rocky and Rambo films throughout the decade?", a: "Sylvester Stallone" },
+    { q: "Which celebrity’s 1989 video for “Like a Prayer” was condemned by the Vatican and led to Pepsi pulling their sponsorship?", a: "Madonna" }
   ],
   // Round 2: Music (harder / more interesting)
   [
